@@ -1,0 +1,141 @@
+/* Mobile Base Layout (< 768px): Prevent Side Cut & Unwanted Zoom */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+#app-shell,
+.app-shell,
+.app-header-mount,
+.app-sidebar-mount,
+.main-content,
+.app-view,
+.view-body,
+.wallet-stack,
+.purchase-layout,
+.task-create-layout {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+  touch-action: manipulation;
+}
+
+.main-content > *,
+.view-header,
+.view-header > div,
+.view-header-actions,
+.card,
+.task-card,
+.wallet-grid > *,
+.wallet-stats-grid > *,
+.tasks-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.view-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.view-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.card,
+.task-card,
+.purchase-item-card,
+.jazzcash-card {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Allow Zoom Only Inside Popups / Modals */
+#app-modals-mount,
+#app-modals-mount * {
+  touch-action: pinch-zoom pan-x pan-y;
+}
+
+#app-modals-mount img {
+  max-width: 100%;
+  height: auto;
+  touch-action: pinch-zoom pan-x pan-y;
+}
+
+/* Tablet Breakpoint (768px and up) */
+@media (min-width: 768px) {
+  .main-content {
+    padding: 24px;
+  }
+
+  .view-title {
+    font-size: 1.5rem;
+  }
+
+  .topbar {
+    padding: 0 24px;
+  }
+}
+
+/* Desktop Breakpoint (1024px and up) */
+@media (min-width: 1024px) {
+  .app-shell {
+    grid-template-areas:
+      "sidebar header"
+      "sidebar main";
+    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-rows: var(--header-height) 1fr;
+  }
+
+  .app-bottom-nav-mount {
+    display: none;
+  }
+
+  .topbar-menu-btn,
+  .sidebar-backdrop,
+  .sidebar-close-btn {
+    display: none;
+  }
+
+  .app-sidebar-mount {
+    grid-area: sidebar;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    z-index: 30;
+    pointer-events: auto;
+  }
+
+  .sidebar-panel {
+    position: static;
+    width: var(--sidebar-width);
+    max-width: none;
+    height: 100%;
+    transform: none;
+    box-shadow: none;
+    z-index: auto;
+  }
+
+  .main-content {
+    padding: 28px 32px;
+  }
+}
