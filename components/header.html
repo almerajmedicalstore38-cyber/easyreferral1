@@ -1,0 +1,61 @@
+<div class="topbar">
+  <div class="topbar-left">
+    <button
+      type="button"
+      id="btn-menu-toggle"
+      class="icon-btn topbar-menu-btn"
+      data-action="toggle-sidebar"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+    >
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <button
+      type="button"
+      class="brand-mark"
+      data-navigate="dashboard"
+      aria-label="EasyReferral Home"
+    >
+      <span class="brand-badge" aria-hidden="true">
+        <i class="fa-regular fa-gem"></i>
+      </span>
+      <span class="brand-name">EasyReferral</span>
+    </button>
+  </div>
+
+  <div class="topbar-right">
+    <button
+      type="button"
+      id="topbar-wallet-pill"
+      class="wallet-pill"
+      data-navigate="wallet"
+      title="Open Diamond Wallet"
+    >
+      <span class="wallet-pill-icon" aria-hidden="true">💎</span>
+      <span id="header-available-diamonds" class="wallet-pill-value">0</span>
+      <span class="wallet-pill-label">Diamonds</span>
+    </button>
+
+    <button
+      type="button"
+      id="btn-notifications"
+      class="icon-btn notification-btn"
+      data-navigate="notifications"
+      aria-label="Notifications"
+    >
+      <i class="fa-regular fa-bell" aria-hidden="true"></i>
+      <span id="notification-badge" class="notification-badge is-hidden">0</span>
+    </button>
+
+    <button
+      type="button"
+      id="btn-header-profile"
+      class="avatar-chip"
+      data-navigate="profile"
+      aria-label="Open Profile"
+    >
+      <span id="header-user-initials" class="avatar-initials">ER</span>
+    </button>
+  </div>
+</div>

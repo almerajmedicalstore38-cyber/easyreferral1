@@ -1,0 +1,88 @@
+<div id="sidebar-backdrop" class="sidebar-backdrop is-hidden" data-action="close-sidebar"></div>
+
+<div class="sidebar-panel">
+  <div class="sidebar-top">
+    <div class="sidebar-user-card">
+      <div class="sidebar-user-avatar" id="sidebar-user-initials">ER</div>
+      <div class="sidebar-user-meta">
+        <div id="sidebar-user-name" class="sidebar-user-name">Guest User</div>
+        <div id="sidebar-user-status" class="sidebar-user-status">PKR • Diamond Marketplace</div>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="icon-btn sidebar-close-btn"
+      data-action="close-sidebar"
+      aria-label="Close sidebar"
+    >
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Main Menu</div>
+    <button type="button" class="sidebar-link is-active" data-navigate="dashboard" data-nav-key="dashboard">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Dashboard</span>
+    </button>
+    <button type="button" class="sidebar-link" data-navigate="explore" data-nav-key="explore">
+      <i class="fa-solid fa-magnifying-glass-dollar" aria-hidden="true"></i>
+      <span>Find Tasks</span>
+    </button>
+    <button type="button" class="sidebar-link" data-navigate="create-task" data-nav-key="create-task">
+      <i class="fa-solid fa-circle-plus" aria-hidden="true"></i>
+      <span>Create Task</span>
+    </button>
+    <button type="button" class="sidebar-link" data-navigate="my-tasks" data-nav-key="my-tasks">
+      <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+      <span>My Tasks &amp; Submissions</span>
+    </button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Diamond Wallet</div>
+    <button type="button" class="sidebar-link" data-navigate="wallet" data-nav-key="wallet">
+      <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+      <span>Wallet Overview</span>
+    </button>
+    <button type="button" class="sidebar-link" data-navigate="buy-diamonds" data-nav-key="buy-diamonds">
+      <i class="fa-regular fa-gem" aria-hidden="true"></i>
+      <span>Buy Diamonds</span>
+    </button>
+    <button type="button" class="sidebar-link" data-navigate="sell-diamonds" data-nav-key="sell-diamonds">
+      <i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i>
+      <span>Sell Diamonds (JazzCash)</span>
+    </button>
+    <button type="button" class="sidebar-link" data-navigate="transactions" data-nav-key="transactions">
+      <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <span>Transaction History</span>
+    </button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Account &amp; Help</div>
+    <button type="button" class="sidebar-link" data-navigate="notifications" data-nav-key="notifications">
+      <i class="fa-regular fa-bell" aria-hidden="true"></i>
+      <span>Notifications</span>
+    </button>
+    <button type="button" class="sidebar-link" data-navigate="profile" data-nav-key="profile">
+      <i class="fa-regular fa-user" aria-hidden="true"></i>
+      <span>Profile</span>
+    </button>
+    <button type="button" class="sidebar-link" data-navigate="support" data-nav-key="support">
+      <i class="fa-solid fa-headset" aria-hidden="true"></i>
+      <span>Support &amp; Disputes</span>
+    </button>
+    <button type="button" class="sidebar-link sidebar-link-admin is-hidden" id="sidebar-admin-link" data-navigate="admin" data-nav-key="admin">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Admin Panel</span>
+    </button>
+  </div>
+
+  <div class="sidebar-footer">
+    <button type="button" id="btn-sidebar-auth-action" class="btn btn-secondary btn-block" data-action="auth-toggle">
+      <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+      <span id="sidebar-auth-label">Sign In / Register</span>
+    </button>
+  </div>
+</div>
