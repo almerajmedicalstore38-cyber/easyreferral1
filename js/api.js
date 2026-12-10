@@ -1,8 +1,8 @@
-// js/api.js - Frontend -> Teenon Server
+// js/api.js - Frontend -> Server - FINAL READY
 const SERVERS = [
-  "https://tumhara-app.netlify.app",   // 1. Netlify - Main
-  "https://tumhara-app.koyeb.app",     // 2. Koyeb - Backup 1
-  "https://tumhara-app.workers.dev"    // 3. Cloudflare - Backup 2
+  "https://remarkable-pony-3929df.netlify.app", // 1. Netlify - Main - LIVE
+  "", // 2. Koyeb - Abhi Band Hai - Baad Me Dalenge
+  ""  // 3. Cloudflare - Abhi Band Hai - Baad Me Dalenge
 ];
 
 function makeKey() {
@@ -10,11 +10,16 @@ function makeKey() {
 }
 
 async function callAPI(path, body) {
-  const data = { ...body, idempotencyKey: makeKey() };
-  for (let url of SERVERS) {
+  const data = { ...(body || {}), idempotencyKey: makeKey() };
+  
+  // Khaali Server Ko Chhodo - Sirf Asli Wale Pe Jao
+  const liveServers = SERVERS.filter(s => s && s.startsWith("http"));
+  if (liveServers.length === 0) throw new Error('Server link nahi mila');
+
+  for (let url of liveServers) {
     try {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 3000);
+      const timeout = setTimeout(() => controller.abort(), 8000);
       const res = await fetch(url + path, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -22,9 +27,15 @@ async function callAPI(path, body) {
         signal: controller.signal
       });
       clearTimeout(timeout);
-      if (!res.ok) throw new Error('Fail');
+      if (!res.ok) throw new Error('Fail ' + res.status);
       return await res.json();
-    } catch (e) { continue; }
+    } catch (e) {
+      console.log('Server fail, agla try...', e.message);
+      continue;
+    }
   }
-  throw new Error('Teenon Server fail - Dobara try karo');
+  throw new Error('Server fail - Dobara try karo');
 }
+
+// Sab Jagah Isi Se Call Hoga
+window.callAPI = callAPI;
